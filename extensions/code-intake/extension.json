@@ -1,0 +1,9 @@
+{
+  "id": "code-intake",
+  "name": "代码上库",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "在本地演示代码提交、上库申请和中断恢复。",
+  "ui": "index.html",
+  "backend": "backend.cjs"
+}

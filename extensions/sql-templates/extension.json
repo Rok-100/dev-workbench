@@ -1,0 +1,8 @@
+{
+  "id": "sql-templates",
+  "name": "SQL 模板",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "导入本地 SQL 模板，填写参数并复制替换结果。",
+  "ui": "index.html"
+}

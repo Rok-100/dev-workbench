@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL 模板</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./workbench.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>SQL 模板</h1><p>从模板生成 SQL，在复制前核对每个替换值。</p></div>
+      <div class="actions"><button id="import" disabled>导入模板</button><button id="new" disabled>新建模板</button></div>
+      <input id="file" type="file" accept=".sql,.json" multiple hidden>
+    </header>
+    <div class="workspace">
+      <section class="panel stack" aria-label="模板编辑">
+        <label class="field">模板库<select id="library" disabled></select></label>
+        <label class="field">模板名称<input id="name" maxlength="120" disabled></label>
+        <label class="field">SQL 正文<textarea id="sql" class="mono editor" spellcheck="false" disabled></textarea></label>
+        <p class="hint">用 <code>{{参数名}}</code> 标记替换位置。支持导入 UTF-8 编码的 SQL 文件和 JSON 模板集。</p>
+        <div class="actions"><button id="save" disabled>保存修改</button><button id="revert" disabled>撤销修改</button></div>
+        <p id="notice" class="notice" role="status"></p>
+      </section>
+      <section class="panel stack" aria-label="参数与预览">
+        <h2>填写参数</h2>
+        <div id="parameters" class="parameters"></div>
+        <p class="hint">参数按原文替换。字符串、日期需在模板或参数值中包含 SQL 引号。</p>
+        <div class="row"><h2>结果预览</h2><button id="copy" class="primary" disabled>复制结果</button></div>
+        <pre id="preview" class="preview" aria-label="SQL 预览"></pre>
+        <p id="validation" class="hint" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

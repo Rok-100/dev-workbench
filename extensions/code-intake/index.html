@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>代码上库</title><link rel="stylesheet" href="./styles.css">
+  <script defer src="./workbench.js"></script><script defer src="./app.js"></script>
+</head>
+<body><main>
+  <header><div><h1>代码上库</h1><p>内网示例 · 使用本地模拟仓库和审批平台演示提交流程。</p></div></header>
+  <div class="intake">
+    <section class="panel stack">
+      <div class="row"><h2>准备上库</h2><span class="tag mono">demo/worktree</span></div>
+      <form id="form" class="stack">
+        <label class="field">关联需求编号<input id="requirement" maxlength="80" placeholder="例如 REQ-1042"></label>
+        <label class="field">提交说明<input id="summary" required maxlength="160" placeholder="简述本次变更"></label>
+        <div><h3>待提交变更</h3><p class="hint">勾选本次上库包含的示例文件。</p></div>
+        <div id="changes" class="stack"></div>
+        <label class="check"><input id="pause" type="checkbox">提交后暂停，以验证中断恢复</label>
+        <div class="actions"><button type="button" id="start" class="primary" disabled>提交并发起申请</button></div>
+      </form>
+    </section>
+    <section class="panel stack">
+      <div class="row"><h2>上库记录</h2><button type="button" id="refresh" disabled>刷新</button></div>
+      <div id="history"></div>
+    </section>
+  </div>
+  <p id="notice" class="notice" style="margin-top:14px" role="status"></p>
+</main></body></html>

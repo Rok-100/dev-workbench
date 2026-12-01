@@ -1,0 +1,42 @@
+{
+  "name": "dev-workbench",
+  "productName": "Dev Workbench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "可离线安装扩展的开发工作台",
+  "author": "Dev Workbench",
+  "main": "src/main/main.cjs",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.cjs",
+    "start": "npm run build && electron .",
+    "test": "node scripts/test.cjs",
+    "test:desktop": "npm run build && node scripts/desktop-smoke.cjs",
+    "dist:win": "npm run build && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "semver": "^7.7.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "^0.27.0",
+    "lucide-react": "^0.577.0",
+    "playwright-core": "1.65.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "~5.9.0"
+  },
+  "build": {
+    "appId": "local.devworkbench.desktop",
+    "asar": true,
+    "asarUnpack": ["src/main/task-worker.cjs"],
+    "directories": { "output": "release" },
+    "files": ["src/main/**/*.cjs", "build/renderer/**/*", "build/catalog/**/*", "package.json"],
+    "win": { "target": ["nsis"], "artifactName": "Dev-Workbench-${version}-Windows-${arch}-Setup.${ext}", "icon": "assets/workbench.ico" },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true }
+  }
+}

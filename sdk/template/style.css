@@ -1,0 +1,13 @@
+:root {
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  color: #182b33;
+  background: #f8faf9;
+  color-scheme: light;
+}
+main { max-width: 44rem; margin: 3rem auto; padding: 0 1.5rem; }
+h1 { font-size: 1.65rem; }
+.controls { display: grid; gap: .75rem; }
+textarea, button { font: inherit; border-radius: .45rem; }
+textarea { padding: .8rem; color: inherit; border: 1px solid #9ba9ab; resize: vertical; }
+button { justify-self: start; border: 0; background: #1d5958; color: white; padding: .55rem 1.3rem; cursor: pointer; }
+output { display: block; margin-top: 1rem; }

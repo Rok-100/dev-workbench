@@ -1,0 +1,9 @@
+{
+  "id": "sample-text",
+  "name": "文本统计",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "统计文本行数和字符数，保留上次输入。",
+  "ui": "index.html",
+  "backend": "backend.cjs"
+}
