@@ -1,0 +1,32 @@
+# 开发工作台（Dev Workbench）协作约定
+
+本文件适用于整个仓库。用中文沟通，专有名词首次出现时在括号中附上英文。文档和交接记录使用仓库相对路径，方便在不同设备上定位文件。
+
+## 从另一台设备接手
+
+- **首次使用**。运行 `git clone https://github.com/Rok-100/dev-workbench.git`，进入 `dev-workbench`。安装符合 `package.json` 要求的 Node.js（目前为 22.12 或更高版本），在仓库根目录运行 `npm ci`，再用 `npm start` 打开工作台。各设备依据 `package-lock.json` 安装本机依赖。
+- **继续同一任务**。先用 `git status --short --branch` 查看分支和未提交修改，再用 `git fetch origin` 取得远程进度。切换到交接分支（`git switch <分支名>`）后，如果工作区干净且已跟踪远程分支，用 `git pull --ff-only` 更新。如果无法快进，用 `git log --oneline --left-right 'HEAD...@{upstream}'` 核对双方提交后再整合。依赖锁文件有变化时重新运行 `npm ci`。
+- **并行开发**。两台设备同时做不同任务时，从最新起点分别创建 `codex/<任务名>` 分支。用 `git remote show origin` 查看默认分支，避免在脚本中写死分支名。
+- **交接代码**。按文件暂存本次改动，提交时使用 `git commit -s` 添加签署记录（Signed-off-by），并在提交说明末尾保留独立一段 `Co-Authored-By: Agent`。需要同步时，首次推送任务分支用 `git push -u origin HEAD`，之后用 `git push`。
+- **交接进度**。在任务对话或拉取请求（Pull Request）中写明“分支 · 短提交号 · 已验证的平台和命令 · 下一步”。另一台设备从 `origin` 拉取时只能取得已推送的提交。未提交的修改和本地储藏（stash）留在原设备。
+
+## 修改放在哪里
+
+| 工作内容 | 入口与约定 |
+|---|---|
+| 桌面宿主 | `src/main/` 管理窗口、扩展安装和后台进程；`src/renderer/` 是 React 工作台界面。 |
+| 扩展开发套件（SDK） | `sdk/` 包含脚手架、打包器、页面桥接和类型声明。改动公共接口时，同时核对宿主实现、SDK 声明及已有扩展的兼容性。 |
+| 工具扩展 | `extensions/` 中每个工具独立打包。已发布扩展升级时保留清单（Manifest）中的 `id` 并提高 `version`，让现有安装可以直接升级。 |
+
+本仓库公开维护宿主、SDK、通用工具及模拟适配器。真实的公司接口、业务模板、私有扩展和认证接入保存在内网工程。内网开发者使用发布的 SDK 离线工作，具体步骤见 [SDK 手册](sdk/README.md)。
+
+## 按改动选择验证
+
+| 需要验证的行为 | 在仓库根目录运行 |
+|---|---|
+| 扩展逻辑、安装回退、后台任务、SDK | `npm test` |
+| 类型检查、界面编译、扩展包和 SDK 打包 | `npm run build` |
+| 窗口、侧栏、扩展安装与工具联动 | `npm run test:desktop`，需要图形桌面 |
+| Windows x64 安装交付 | `npm run dist:win` 生成安装包，再在 Windows 上验证安装、启动和离线使用 |
+
+`node_modules/`、`build/`、`release/` 均由本机生成。扩展设置和流程记录存于 Electron 用户数据目录（`userData`），独立于 Git 工作区。构建、发布和已打包应用的测试方法见 [工程说明](README.md)。
